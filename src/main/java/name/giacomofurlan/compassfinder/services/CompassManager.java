@@ -3,11 +3,14 @@ package name.giacomofurlan.compassfinder.services;
 import java.util.ArrayList;
 import java.util.Optional;
 
+import org.lwjgl.glfw.GLFW;
+
 import name.giacomofurlan.compassfinder.CompassFinder;
 import name.giacomofurlan.compassfinder.NeedleOption;
 import name.giacomofurlan.compassfinder.components.CompassFinderComponentTypes;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.LodestoneTrackerComponent;
@@ -50,7 +53,7 @@ public class CompassManager {
             } else {
                 stack.set(
                     DataComponentTypes.LODESTONE_TRACKER,
-                    new LodestoneTrackerComponent(Optional.of(GlobalPos.create(player.getWorld().getRegistryKey(), pos)), true)
+                    new LodestoneTrackerComponent(Optional.of(GlobalPos.create(player.getEntityWorld().getRegistryKey(), pos)), true)
                 );
             }
 
@@ -68,7 +71,7 @@ public class CompassManager {
             if (pos != null) {
                 stack.set(
                     DataComponentTypes.LODESTONE_TRACKER,
-                    new LodestoneTrackerComponent(Optional.of(GlobalPos.create(player.getWorld().getRegistryKey(), pos)), true)
+                    new LodestoneTrackerComponent(Optional.of(GlobalPos.create(player.getEntityWorld().getRegistryKey(), pos)), true)
                 );
             } else {
                 stack.remove(DataComponentTypes.LODESTONE_TRACKER);
@@ -116,7 +119,10 @@ public class CompassManager {
         ItemStack currentStack = player.getMainHandStack();
         Item compass = currentStack.getItem();
 
-        if (!compass.getTranslationKey().equals(COMPASS_TR_KEY) || !Screen.hasControlDown()) {
+        var window = MinecraftClient.getInstance().getWindow();
+        boolean controlDown = InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_LEFT_CONTROL) ||
+                              InputUtil.isKeyPressed(window, GLFW.GLFW_KEY_RIGHT_CONTROL);
+        if (!compass.getTranslationKey().equals(COMPASS_TR_KEY) || !controlDown) {
             return false;
         }
 

@@ -9,13 +9,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import name.giacomofurlan.compassfinder.services.CompassManager;
 import net.minecraft.client.Keyboard;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.network.ClientPlayerEntity;
 
 @Mixin(Keyboard.class)
 public class KeyboardMixin {
     // Alternate arrow up/down shortcut
     @Inject(method = "onKey", cancellable = true, at = @At(value = "FIELD"))
-    private void onKey(long window, int key, int scancode, int action, int modifiers, CallbackInfo ci) {
+    private void onKey(long window, int action, KeyInput input, CallbackInfo ci) {
+        int key = input.key();
         Boolean forward = null;
         if (key == GLFW.GLFW_KEY_UP) {
             forward = false;

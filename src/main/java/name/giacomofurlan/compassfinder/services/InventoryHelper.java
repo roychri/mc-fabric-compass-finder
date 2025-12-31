@@ -28,7 +28,7 @@ public class InventoryHelper {
             return;
         }
 
-        Optional<NbtElement> instanceNbt = World.CODEC.encodeStart(NbtOps.INSTANCE, player.getWorld().getRegistryKey())
+        Optional<NbtElement> instanceNbt = World.CODEC.encodeStart(NbtOps.INSTANCE, player.getEntityWorld().getRegistryKey())
             .resultOrPartial(CompassFinder.LOGGER::error);
 
         if (player == null || instanceNbt.isEmpty()) {
@@ -52,10 +52,10 @@ public class InventoryHelper {
                 oreType != null
                 && ltc != null
                 && lodestoneGlobalPos != null
-                && lodestoneGlobalPos.dimension().equals(player.getWorld().getRegistryKey())
+                && lodestoneGlobalPos.dimension().equals(player.getEntityWorld().getRegistryKey())
             ) {
                 BlockPos targetPos = lodestoneGlobalPos.pos();
-                Vec3d playerPos = player.getPos();
+                Vec3d playerPos = player.getEntityPos();
 
                 // Lodestone mode doesn't care about height
                 if (oreType == NeedleOption.LODESTONE_MODE.translationKey) {
