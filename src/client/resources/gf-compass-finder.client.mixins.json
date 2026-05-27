@@ -1,8 +1,7 @@
 {
 	"required": true,
-	"package": "name.giacomofurlan.compassfinder.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [],
+	"package": "name.giacomofurlan.compassfinder.client.mixin",
+	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"BlockMixin",
 		"ClientPlayerEntityMixin",

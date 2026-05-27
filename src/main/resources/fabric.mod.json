@@ -19,23 +19,22 @@
 			"name.giacomofurlan.compassfinder.CompassFinder"
 		],
 		"client": [
-			"name.giacomofurlan.compassfinder.CompassFinderClient"
+			"name.giacomofurlan.compassfinder.client.CompassFinderClient"
 		],
 		"fabric-datagen": [
 			"name.giacomofurlan.compassfinder.CompassFinderDataGenerator"
 		]
 	},
 	"mixins": [
-		"gf-compass-finder.mixins.json"
+		{
+			"config": "gf-compass-finder.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
-		"fabricloader": ">=0.18.0",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*",
-		"fabric-key-binding-api-v1": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
 	}
 }

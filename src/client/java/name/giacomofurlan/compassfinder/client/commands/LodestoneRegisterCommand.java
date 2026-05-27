@@ -1,7 +1,7 @@
-package name.giacomofurlan.compassfinder.commands;
+package name.giacomofurlan.compassfinder.client.commands;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -9,14 +9,14 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import name.giacomofurlan.compassfinder.NeedleOption;
-import name.giacomofurlan.compassfinder.services.CompassManager;
+import name.giacomofurlan.compassfinder.client.services.CompassManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 public class LodestoneRegisterCommand {
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
@@ -41,16 +41,16 @@ public class LodestoneRegisterCommand {
     }
 
     static public int exec(CommandContext<FabricClientCommandSource> context) throws CommandSyntaxException {
-        MinecraftClient client = MinecraftClient.getInstance();
-        ClientPlayerEntity player = client.player;
+        Minecraft client = Minecraft.getInstance();
+        LocalPlayer player = client.player;
         if (player == null) {
             return 0;
         }
 
-        ItemStack currentStack = player.getMainHandStack();
+        ItemStack currentStack = player.getMainHandItem();
         Item compass = currentStack.getItem();
 
-        if (!compass.getTranslationKey().equals(CompassManager.COMPASS_TR_KEY)) {
+        if (!compass.getDescriptionId().equals(CompassManager.COMPASS_TR_KEY)) {
             return 0;
         }
 
@@ -58,9 +58,9 @@ public class LodestoneRegisterCommand {
         Integer z = IntegerArgumentType.getInteger(context, "z");
 
         CompassManager.setCompassOre(currentStack, NeedleOption.LODESTONE_MODE);
-        CompassManager.updateCompassPos(player, NeedleOption.LODESTONE_MODE, BlockPos.ofFloored(x, 0f, z), currentStack);
+        CompassManager.updateCompassPos(player, NeedleOption.LODESTONE_MODE, BlockPos.containing(x, 0f, z), currentStack);
 
-        context.getSource().sendFeedback(Text.literal("Compass pointing to [%s, %s]".formatted(x, z)));
+        context.getSource().sendFeedback(Component.literal("Compass pointing to [%s, %s]".formatted(x, z)));
 
         return 1;
     }

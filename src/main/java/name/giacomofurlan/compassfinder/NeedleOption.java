@@ -2,8 +2,8 @@ package name.giacomofurlan.compassfinder;
 
 import java.util.ArrayList;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 public enum NeedleOption {
     SPAWN_POINT("Spawn point", null),
